@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Detail</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: #fff;
+    color: #333;
+  }
+  .container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    font-size: 22px;
+  }
+  .header .left,
+  .header .right {
+    display: flex;
+    gap: 16px;
+  }
+  .header svg {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    fill: #000;
+  }
+
+
+  .product-image {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .product-image img {
+    width: 100%;
+    border-radius: 4px;
+  }
+  .image-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .image-nav button {
+    background: rgba(255,255,255,0.8);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    pointer-events: auto;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    color: #333;
+  }
+
+ 
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #f7941d;
+  }
+  .rating-row svg {
+    width: 16px; height: 16px;
+  }
+  .reviews {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #666;
+  }
+  .reviews svg {
+    width: 14px; height: 14px;
+    fill: #666;
+  }
+  .sold {
+    color: #666;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .sold svg {
+    width: 14px; height: 14px;
+    fill: #666;
+  }
+
+ 
+  h1.product-title {
+    font-size: 18px;
+    margin: 8px 0 4px;
+    font-weight: 600;
+    color: #222;
+  }
+  .price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e60012;
+  }
+  .price small {
+    font-weight: 400;
+    color: #777;
+    margin-left: 6px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .btn-inquiry {
+    flex-grow: 1;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .btn-inquiry:hover {
+    background: #0056b3;
+  }
+  .btn-wishlist {
+    background: transparent;
+    border: 1px solid #007bff;
+    border-radius: 6px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-wishlist svg {
+    width: 24px;
+    height: 24px;
+    fill: #007bff;
+  }
+
+  
+  .details-list {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    row-gap: 8px;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .details-list .label {
+    font-weight: 600;
+    color: #777;
+  }
+  .details-list .value {
+    color: #222;
+  }
+
+  
+  .description {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .read-more {
+    color: #007bff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    user-select: none;
+  }
+
+  .supplier-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .supplier-avatar {
+    background-color: #cce5ff;
+    color: #004085;
+    font-weight: 700;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .supplier-info {
+    flex-grow: 1;
+  }
+  .supplier-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #222;
+    margin-bottom: 2px;
+  }
+  .supplier-company {
+    font-size: 13px;
+    color: #555;
+  }
+  .supplier-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: #555;
+    align-items: center;
+  }
+  .supplier-meta svg {
+    width: 16px;
+    height: 16px;
+    fill: #555;
+  }
+  .flag {
+    width: 22px;
+    height: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .similar-products {
+    margin-bottom: 20px;
+  }
+  .similar-products h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #222;
+  }
+  .similar-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .similar-item {
+    flex: 0 0 120px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .similar-item img {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .similar-price {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 2px;
+    color: #222;
+  }
+  .similar-desc {
+    font-size: 12px;
+    color: #777;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="left">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="right">
+      <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-13z" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 21a6.5 6.5 0 0113 0" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <div class="product-image">
+    <img src="bitmap1.jpg" alt="Product Image" />
+    <div class="image-nav">
+      <button aria-label="Previous image">&#8592;</button>
+      <button aria-label="Next image">&#8594;</button>
+    </div>
+  </div>
+
+  <div class="rating-row" aria-label="4 out of 5 stars rating">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="#ccc"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+
+    <span class="reviews" aria-label="32 reviews">
+      <svg viewBox="0 0 24 24"><path d="M21 6h-18v12h18v-12zM17 17h-10v-2h10v2zM17 14h-10v-2h10v2zM17 11h-10v-2h10v2z"/></svg> 32 reviews
+    </span>
+    <span class="sold" aria-label="154 sold">
+      <svg viewBox="0 0 24 24"><path d="M16 6h-8v12h8v-12zM14 10h-4v-2h4v2z"/></svg>154 sold
+    </span>
+  </div>
+
+  <h1 class="product-title">Product name goes here</h1>
+  <div class="price">$129.95 <small>(50-100 pcs)</small></div>
+
+  <div class="actions">
+    <button class="btn-inquiry">Send inquiry</button>
+    <button class="btn-wishlist" aria-label="Add to wishlist">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="details-list">
+    <div class="label">Condition</div><div class="value">Brand new</div>
+    <div class="label">Material</div><div class="value">Plastic</div>
+    <div class="label">Category</div><div class="value">Electronics, gadgets</div>
+    <div class="label">Item num</div><div class="value">23421</div>
+  </div>
+
+  <p class="description">
+    Info about edu item is an ideal companion for anyone engaged in learning. The drone provides precise and ...
+  </p>
+  <div class="read-more" tabindex="0" role="button" aria-expanded="false">Read more</div>
+
+  <div class="supplier-card" tabindex="0" aria-label="Supplier information">
+    <div class="supplier-avatar" aria-hidden="true">R</div>
+    <div class="supplier-info">
+      <div class="supplier-name">Supplier</div>
+      <div class="supplier-company">Guanjoi Trading LLC</div>
+    </div>
+    <div class="supplier-meta" aria-label="Germany, Verified, Shipping">
+      <div class="flag" title="Germany">
+        <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg" alt="Germany flag" width="22" height="14" />
+      </div>
+      <svg viewBox="0 0 24 24" title="Verified"><circle cx="12" cy="12" r="10" stroke="#555" stroke-width="2" fill="none"/><path d="M9 12l2 2 4-4" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" title="Shipping"><path d="M2 12h20M12 2v20" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <section class="similar-products">
+    <h2>Similar products</h2>
+    <div class="similar-list" role="list">
+      <div class="similar-item" role="listitem" tabindex="0" aria-label="T-shirts with multiple colors, for men, price $10.30">
+        <img src="Bitmap.png" alt="Blue T-shirt" />
+        <div class="similar-price">$10.30</div>
+        <div class="similar-desc">T-shirts with multiple colors, for men</div>
+      </div>
+      <div class="similar-item" role="listitem" tabindex="0" aria-label="Brown jacket with fur, price $10.30">
+        <img src="2 1.png" alt="Brown jacket with fur" />
+        <div class="similar-price">$10.30</div>
+        <div class="similar-desc">T-shirts with multiple colors, for men</div>
+      </div>
+      <div class="similar-item" role="listitem" tabindex="0" aria-label="Product image with price $10.30">
+        <img src="2 1.png" alt="Blue T-shirt" />
+        <div class="similar-price">$10.30</div>
+        <div class="similar-desc">T-shirts with multiple colors, for men</div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
